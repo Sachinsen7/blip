@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Blip — snippets</title>
+  <link rel="stylesheet" href="theme.css" />
+  <link rel="stylesheet" href="options.css" />
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="brand">
+      <svg class="mark" viewBox="0 0 100 100" aria-hidden="true" focusable="false">
+        <rect class="tile" x="3" y="3" width="94" height="94" rx="26" />
+        <path class="bolt" d="M60 6 L25 57 L45 57 L39 94 L76 43 L54 43 Z" />
+      </svg>
+      <div class="brand-text">
+        <h1>BLIP</h1>
+        <!-- <p>type <code id="brandPrefix">;;</code> anything — anywhere</p> -->
+      </div>
+    </div>
+
+    <div class="topbar-actions">
+      <label class="tgl" title="Turn expanding on or off everywhere">
+        <input type="checkbox" id="enabled" checked />
+        <span class="track"><span class="knob"></span></span>
+        <span class="tgl-label">ON</span>
+      </label>
+      <button class="btn btn--sm" id="settingsBtn">⚙ Settings</button>
+      <button class="btn btn--sm btn--go" id="newBtn">+ New snippet</button>
+    </div>
+  </header>
+
+  <main class="layout">
+
+    <!-- ============ LEFT: the library ============ -->
+    <section class="col-list">
+      <input class="inp" id="search" type="search" placeholder="Search snippets…" autocomplete="off" />
+      <div id="list" class="list"></div>
+      <p class="empty" id="empty" hidden>Nothing here yet.<br />Hit <b>+ New snippet</b>.</p>
+    </section>
+
+    <!-- ============ RIGHT: editor ============ -->
+    <section class="col-edit">
+
+      <div class="box panel" id="editor" hidden>
+        <div class="panel-head">
+          <h2 id="editorTitle">New snippet</h2>
+          <button class="btn btn--sm btn--danger" id="deleteBtn" hidden>Delete</button>
+        </div>
+
+        <div class="row">
+          <label class="field field--sc">
+            <span class="lbl">Shortcut</span>
+            <div class="sc-wrap">
+              <span class="sc-prefix" id="scPrefix">;;</span>
+              <input class="inp inp--mono" id="shortcut" placeholder="pr" spellcheck="false" autocomplete="off" />
+            </div>
+          </label>
+
+          <label class="field field--label">
+            <span class="lbl">Name <span class="opt">(optional)</span></span>
+            <input class="inp" id="label" placeholder="Pull request description" autocomplete="off" />
+          </label>
+        </div>
+
+        <div class="field">
+          <span class="lbl">Colour</span>
+          <div class="swatches" id="swatches"></div>
+        </div>
+
+        <label class="field">
+          <span class="lbl">Text it expands into</span>
+          <textarea class="ta" id="body" spellcheck="false" placeholder="Whatever you're tired of typing…"></textarea>
+        </label>
+
+        <div class="tokens">
+          <span class="tokens-lbl">Insert:</span>
+          <div id="tokenRow"></div>
+        </div>
+
+        <div class="panel-foot">
+          <button class="btn btn--go" id="saveBtn">Save snippet</button>
+          <button class="btn btn--ghost btn--sm" id="cancelBtn">Cancel</button>
+          <span class="saved" id="savedFlag" hidden>saved ✓</span>
+        </div>
+      </div>
+
+      <!-- ============ settings ============ -->
+      <div class="box panel" id="settings" hidden>
+        <div class="panel-head"><h2>Settings</h2></div>
+
+        <label class="field field--narrow">
+          <span class="lbl">Trigger prefix</span>
+          <input class="inp inp--mono" id="prefix" maxlength="4" />
+          <span class="hint">Two odd characters you'd never type by accident. <code>;;</code> and <code>//</code> work well.</span>
+        </label>
+
+        <div class="setting-row">
+          <label class="tgl">
+            <input type="checkbox" id="autoExpand" />
+            <span class="track"><span class="knob"></span></span>
+          </label>
+          <div>
+            <b>Expand instantly on an exact match</b>
+            <span class="hint">Off = always pick from the list with Tab.</span>
+          </div>
+        </div>
+
+        <div class="setting-row">
+          <label class="tgl">
+            <input type="checkbox" id="showToast" />
+            <span class="track"><span class="knob"></span></span>
+          </label>
+          <div>
+            <b>Show the <svg class="inline-spark" viewBox="0 0 100 100" aria-hidden="true"><path d="M60 6 L25 57 L45 57 L39 94 L76 43 L54 43 Z" /></svg> confirmation chip</b>
+            <span class="hint">A small flash in the corner when a snippet fires.</span>
+          </div>
+        </div>
+
+        <div class="setting-row">
+          <label class="tgl">
+            <input type="checkbox" id="suggest" />
+            <span class="track"><span class="knob"></span></span>
+          </label>
+          <div>
+            <b>Spot text I keep retyping</b>
+            <span class="hint">
+              After you type the same thing 3 times, Blip offers to make it a snippet.
+              It stores a <b>hash and a count — never the text itself</b>, drops anything that
+              looks like a password or card number, and asks at most once every 10 minutes.
+            </span>
+            <div class="counted">
+              <span class="chip" id="seenCount">0</span>
+              <span>patterns counted</span>
+              <button class="btn btn--sm btn--ghost" id="forgetBtn" type="button">Forget all</button>
+            </div>
+          </div>
+        </div>
+
+        <label class="field">
+          <span class="lbl">Never run on these sites</span>
+          <textarea class="ta ta--sm" id="blocklist" placeholder="mybank.com&#10;internal.company.dev"></textarea>
+          <span class="hint">One domain per line. Subdomains included.</span>
+        </label>
+
+        <div class="panel-foot">
+          <button class="btn btn--go" id="saveSettings">Save settings</button>
+          <button class="btn btn--sm" id="exportBtn">↓ Export</button>
+          <button class="btn btn--sm" id="importBtn">↑ Import</button>
+          <input type="file" id="importFile" accept="application/json" hidden />
+          <span class="saved" id="savedSettings" hidden>saved ✓</span>
+        </div>
+      </div>
+
+      <!-- ============ welcome / idle ============ -->
+      <div class="box panel panel--zen" id="zen">
+        <div class="zen-demo">
+          <div class="zen-input" id="zenInput"><span id="zenText"></span><span class="caret"></span></div>
+          <div class="zen-chip" id="zenChip" hidden>
+            <svg class="spark" viewBox="0 0 100 100" aria-hidden="true" focusable="false">
+              <path d="M60 6 L25 57 L45 57 L39 94 L76 43 L54 43 Z" />
+            </svg>pr
+          </div>
+        </div>
+
+        <h2>Six snippets, ready to use.</h2>
+        <p>Type <code id="zenPrefix">;;</code><code>pr</code> in any text box, on any site.</p>
+        <p class="zen-note">Pick one on the left to edit it — or make your own.</p>
+
+        <p class="zen-warn">
+          Works on <code>https://</code> pages only. The New Tab page, the address bar and
+          <code>brave://</code> pages block every extension.
+        </p>
+      </div>
+
+    </section>
+  </main>
+
+  <script src="options.js"></script>
+</body>
+</html>

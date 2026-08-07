@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Blip test harness</title>
+  <style>
+    body { font: 14px/1.6 system-ui; max-width: 680px; margin: 40px auto; padding: 0 20px; }
+    h2 { font-size: 13px; text-transform: uppercase; letter-spacing: .1em; opacity: .6; margin: 28px 0 6px; }
+    input, textarea, .ce {
+      width: 100%; font: 14px/1.5 system-ui; padding: 10px 12px;
+      border: 2px solid #ccc; border-radius: 8px; background: #fff;
+    }
+    textarea { min-height: 90px; }
+    .ce { min-height: 60px; white-space: pre-wrap; }
+  </style>
+</head>
+<body>
+  <h1>Blip test harness</h1>
+  <p>Stubs the extension APIs so <code>src/content.js</code> can be driven in a normal tab.</p>
+
+  <h2>1 — input</h2>
+  <input id="t-input" placeholder="type ;;pr" />
+
+  <h2>2 — textarea</h2>
+  <textarea id="t-textarea" placeholder="type ;;pr"></textarea>
+
+  <h2>3 — contenteditable (Gmail / ChatGPT style)</h2>
+  <div id="t-ce" class="ce" contenteditable="true"></div>
+
+  <script>
+    /* --- minimal chrome API stub --- */
+    const SNIPPETS = [
+      { id: '1', shortcut: 'pr', label: 'PR', body: '## What\n{{cursor}}\n\n## Why', color: 'sky' },
+      { id: '2', shortcut: 'fix', label: 'fix', body: 'Fix this please.', color: 'coral' },
+      { id: '3', shortcut: 'fixall', label: 'fix all', body: 'Fix everything.', color: 'mint' },
+      { id: '4', shortcut: 'sig', label: 'sig', body: '— Sachin', color: 'yellow' }
+    ];
+    /* test-only: Blip uses closed shadow roots so pages can't touch its UI.
+       Force them open here so assertions can reach inside. */
+    const _attach = Element.prototype.attachShadow;
+    Element.prototype.attachShadow = function (init) {
+      return _attach.call(this, { ...init, mode: 'open' });
+    };
+
+    window.__sent = [];
+    window.chrome = {
+      storage: {
+        local: {
+          get: (keys, cb) => cb({
+            snippets: SNIPPETS,
+            settings: { prefix: ';;', enabled: true, autoExpand: true, showToast: true, suggest: true, blocklist: [] },
+            blipSeen: {}, blipMuted: {}
+          }),
+          set: (v) => { window.__stored = { ...(window.__stored || {}), ...v }; }
+        },
+        onChanged: { addListener: () => {} }
+      },
+      runtime: {
+        onMessage: { addListener: () => {} },
+        sendMessage: (m) => window.__sent.push(m)
+      }
+    };
+  </script>
+  <script src="../src/content.js"></script>
+</body>
+</html>

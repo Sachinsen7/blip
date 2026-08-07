@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Blip</title>
+  <link rel="stylesheet" href="theme.css" />
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <header class="p-top">
+    <svg class="mark mark--sm" viewBox="0 0 100 100" aria-hidden="true" focusable="false">
+      <rect class="tile" x="3" y="3" width="94" height="94" rx="26" />
+      <path class="bolt" d="M60 6 L25 57 L45 57 L39 94 L76 43 L54 43 Z" />
+    </svg>
+    <h1>BLIP</h1>
+    <label class="tgl" title="Turn expanding on or off">
+      <input type="checkbox" id="enabled" />
+      <span class="track"><span class="knob"></span></span>
+    </label>
+  </header>
+
+  <input class="inp" id="search" type="search" placeholder="Search…" autocomplete="off" autofocus />
+
+  <div id="list" class="p-list"></div>
+  <p class="p-empty" id="empty" hidden>No snippets yet.</p>
+
+  <footer class="p-foot">
+    <button class="btn btn--sm btn--go" id="newBtn">+ New</button>
+    <button class="btn btn--sm" id="manageBtn">Manage</button>
+    <span class="p-tip">click = insert</span>
+  </footer>
+
+  <script src="popup.js"></script>
+</body>
+</html>

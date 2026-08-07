@@ -1,0 +1,91 @@
+body {
+  width: 320px;
+  padding: 0 0 12px;
+  background-size: 18px 18px;
+}
+
+.p-top {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 11px 14px;
+  background: var(--yellow);
+  border-bottom: var(--edge) solid var(--ink);
+  margin-bottom: 12px;
+}
+.p-top h1 { flex: 1; margin: 0; font-size: 16px; font-weight: 900; letter-spacing: -.01em; }
+
+#search { width: calc(100% - 28px); margin: 0 14px 10px; font-size: 13px; padding: 8px 10px; }
+
+.p-list {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  padding: 2px 14px;
+  max-height: 300px;
+  overflow-y: auto;
+}
+
+.p-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  text-align: left;
+  padding: 8px 10px;
+  font-family: var(--sans);
+  color: var(--ink);
+  background: var(--paper);
+  border: 2.5px solid var(--ink);
+  border-radius: 8px;
+  box-shadow: 3px 3px 0 var(--ink);
+  cursor: pointer;
+  transition: transform var(--snap), box-shadow var(--snap), background 120ms;
+  animation: blip-in 180ms cubic-bezier(.2, .9, .3, 1.2) backwards;
+}
+.p-row:hover { background: var(--c); }
+.p-row:active { transform: translate(3px, 3px); box-shadow: 0 0 0 var(--ink); }
+.p-row .dot {
+  width: 9px; height: 9px; flex: none;
+  border-radius: 50%;
+  border: 2px solid var(--ink);
+  background: var(--c);
+}
+.p-row .sc { font: 800 12px/1 var(--mono); flex: none; }
+.p-row .sub {
+  flex: 1; min-width: 0;
+  font-size: 11px; opacity: .6;
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+
+.p-empty { text-align: center; font-size: 12px; opacity: .55; padding: 22px 0; }
+
+.p-foot {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 14px 0;
+  margin-top: 10px;
+  border-top: 2px dashed var(--ink);
+}
+.p-tip {
+  margin-left: auto;
+  font: 700 10px/1 var(--sans);
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  opacity: .5;
+}
+
+.p-flash {
+  position: fixed;
+  left: 50%;
+  bottom: 14px;
+  transform: translateX(-50%);
+  font: 800 11px/1 var(--sans);
+  background: var(--mint);
+  border: 2.5px solid var(--ink);
+  border-radius: 999px;
+  padding: 6px 12px;
+  box-shadow: 3px 3px 0 var(--ink);
+  animation: blip-pop 300ms cubic-bezier(.2, .9, .3, 1.4);
+}
