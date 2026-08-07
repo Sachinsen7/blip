@@ -35,7 +35,7 @@ No account. No server. No network calls anywhere in the codebase. Everything liv
 Chrome, Brave, and Edge:
 
 ```bash
-git clone https://github.com/<you>/blip.git
+git clone [https://github.com/Sachinsen7/blip.git](https://github.com/Sachinsen7/blip)
 ```
 
 1. Open `chrome://extensions` (or `brave://extensions`, `edge://extensions`)
