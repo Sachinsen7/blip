@@ -11,9 +11,11 @@ Works in Gmail, GitHub, ChatGPT, Claude, Jira, Notion, Slack — anywhere you ca
 ![Local only](https://img.shields.io/badge/network%20calls-none-4D7CFE?style=flat-square&labelColor=12100E)
 ![License](https://img.shields.io/badge/license-MIT-B15BFF?style=flat-square&labelColor=12100E)
 
-<img src="docs/screenshot.png" alt="Blip's snippet picker open on a live page" width="720">
+<img src="docs/picker.png" alt="Blip's snippet picker open on a live page" width="760">
 
 </div>
+
+---
 
 ---
 
@@ -44,6 +46,21 @@ The manager opens with six starter snippets. Pin the toolbar icon while you're t
 
 > Extensions cannot run on the New Tab page, the address bar, or `chrome://` pages —
 > that's a browser rule, not a Blip limitation. Test it on any `https://` site.
+
+## Screenshots
+
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <img src="docs/manager.png" alt="The Blip snippet manager" width="100%"><br>
+      <sub><b>The manager</b> — every snippet, colour-coded, with a live editor.</sub>
+    </td>
+    <td width="50%" valign="top">
+      <img src="docs/suggest.png" alt="Blip offering to save repeated text as a snippet" width="100%"><br>
+      <sub><b>It notices for you</b> — the third time you retype something.</sub>
+    </td>
+  </tr>
+</table>
 
 ## Use
 
